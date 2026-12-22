@@ -12,7 +12,7 @@ Lap records for [KAIST Kart](https://changgeonkang.github.io/kaistcart/) and
 
 `boards/` is derived. Rebuild it with `node verifier/process-queue.mjs --boards`.
 Older records without a replay can be listed in `legacy/<game>.json` as
-`[{"name", "timeMs", "finishedAt"}]`.
+`[{"name", "timeMs", "finishedAt", "splitsMs"}]`.
 
 The replay state is compared every half second, which tolerates the tiny rounding
 differences between browsers. `verifier/replay-state.js` must stay identical to
