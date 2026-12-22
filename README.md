@@ -25,8 +25,9 @@ A Cloudflare Worker, the only place that holds a GitHub token. The token needs
 **Contents: read and write** on this repository only.
 
     cd relay
-    npx wrangler login
-    npx wrangler deploy
-    npx wrangler secret put GITHUB_TOKEN
+    npm install
+    npm run login
+    npm run deploy
+    npm run token
 
 Tests: `npm test` (Node 22 or later).

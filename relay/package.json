@@ -1,0 +1,1 @@
+{"name":"kaistcart-relay","private":true,"scripts":{"login":"wrangler login","deploy":"wrangler deploy","token":"wrangler secret put GITHUB_TOKEN"},"devDependencies":{"wrangler":"^4.176.2"}}
