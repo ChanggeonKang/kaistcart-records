@@ -1,0 +1,11 @@
+name = "kaistcart-relay"
+main = "worker.js"
+compatibility_date = "2026-01-01"
+
+[vars]
+REPO = "ChanggeonKang/kaistcart-records"
+
+[[ratelimits]]
+name = "LIMIT"
+namespace_id = "1001"
+simple = { limit = 10, period = 60 }

@@ -1,0 +1,34 @@
+name: Verify laps
+on:
+  push:
+    branches: [main]
+    paths: ['queue/**.json']
+  workflow_dispatch:
+permissions:
+  contents: write
+# One verifier at a time. A run started later handles everything still queued.
+concurrency:
+  group: verify
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Replay queued laps
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          while true; do
+            git pull -q --rebase origin main
+            code=0; node verifier/process-queue.mjs || code=$?
+            [ $code -eq 3 ] && break
+            [ $code -eq 0 ] || exit $code
+            git add -A queue results boards
+            git diff --cached --quiet || git commit -qm 'Record lap'
+            for i in 1 2 3 4 5; do git push -q origin HEAD:main && break; git pull -q --rebase origin main; done
+          done
